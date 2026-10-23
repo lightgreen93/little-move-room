@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f2"><meta name="description" content="點一下，抽出今天的室內運動！為 2～8 歲孩子設計，48 種動作，支援骰子、數字與瑜伽倒數。">
+  <title>動動小屋｜一起動一動</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261023-huninn">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="web-font" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Huninn&amp;display=swap">
+  <link rel="preload" as="image" href="assets/fast/e20.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/fast/h19.webp" fetchpriority="high">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="./" aria-label="動動小屋首頁"><span class="brand-icon" aria-hidden="true">✳</span>動動小屋<span class="brand-sub">LITTLE MOVE ROOM</span></a><nav><button class="text-button" id="library-open">動作圖鑑 <span>↗</span></button><button class="text-button" id="guide-open">給大人的小提醒</button><button class="icon-button" id="fullscreen" aria-label="切換全螢幕">⛶</button></nav></header>
+<main>
+<section id="setup-screen" class="setup-screen">
+  <div class="intro"><span class="eyebrow"><i></i> 客廳、教室，都能是遊戲場</span><h1>小小空間，<br>一起<span class="purple">動一動<span class="underline"></span></span>！<span class="spark">✧</span></h1>
+  <div class="hero-art" id="hero-art" aria-label="孩子開心伸展與平衡的插圖"></div>
+  <div class="intro-badges"><span>48 種動作</span><span>不用準備道具</span><span>手機・投影都可以</span></div></div>
+  <section class="setup-card" aria-labelledby="setup-title"><div class="card-heading"><div><span class="eyebrow">LET’S GET MOVING</span><h2 id="setup-title">今天想怎麼玩？</h2></div><span class="small-die" aria-hidden="true">⚄</span></div>
+  <fieldset><legend><b>01</b> 選擇難度</legend><div class="difficulty-options"><button type="button" class="difficulty selected" data-level="easy" aria-pressed="true"><span class="level-icon">◒</span><strong>簡單組</strong><small>2～4 歲 · 模仿與探索</small><span class="check">✓</span></button><button type="button" class="difficulty" data-level="hard" aria-pressed="false"><span class="level-icon">✳</span><strong>困難組</strong><small>4～8 歲 · 協調與平衡</small><span class="check">✓</span></button></div></fieldset>
+  <fieldset><legend><b>02</b> 次數怎麼顯示</legend><div class="segmented" id="mode-picker"><button data-mode="dice" class="selected" aria-pressed="true">⚄ 骰子</button><button data-mode="number" aria-pressed="false">123 數字</button></div><div id="dice-settings" class="quantity-settings"><span>骰子顆數</span><div class="mini-segmented" id="dice-picker"><button data-count="1" class="selected" aria-pressed="true">1 顆</button><button data-count="2" aria-pressed="false">2 顆</button><button data-count="3" aria-pressed="false">3 顆</button></div><small id="dice-range">每回合 1～6 下</small></div><div id="number-settings" class="quantity-settings" hidden><label>隨機範圍 <input id="count-min" type="number" min="1" max="20" value="1" aria-label="最少次數"> ～ <input id="count-max" type="number" min="1" max="20" value="20" aria-label="最多次數"> 下</label></div><p class="field-note">瑜伽動作一律顯示時間，隨機維持 10～30 秒。</p></fieldset>
+  <fieldset class="last-field"><legend><b>03</b> 選擇活動方式</legend><div class="type-options" id="type-picker"><button data-type="all" class="selected" aria-pressed="true">全部混合</button><button data-type="move" aria-pressed="false">活力運動</button><button data-type="yoga" aria-pressed="false">瑜伽伸展</button></div><label class="switch-row"><span>只玩站姿動作<small>不方便坐地或躺地時打開</small></span><input type="checkbox" id="standing-only" role="switch"><span class="switch" aria-hidden="true"></span></label></fieldset>
+  <div class="start-row"><button class="primary" id="start-game">開始動一動 <span>→</span></button><p id="pool-count">24 種動作準備好了</p></div><p class="error" id="setup-error" role="alert"></p>
+  </section>
+  <div class="how-strip"><span class="how-label">玩法很簡單</span><span><b>1</b> 選好玩法</span><span class="strip-arrow">→</span><span><b>2</b> 點一下抽動作</span><span class="strip-arrow">→</span><span><b>3</b> 跟著圖片一起做</span><span class="strip-flower">✳</span></div>
+</section>
+<section id="game-screen" class="game-screen" hidden>
+  <div class="game-toolbar"><button class="text-button" id="back-setup">← 回到設定</button><span id="game-meta"></span><button class="text-button" id="sound-toggle" aria-pressed="true" aria-label="關閉骰子音效">音效：開</button><span id="round-label">第 1 回合</span></div>
+  <div class="play-board" id="play-board" role="group" tabindex="0" aria-label="遊戲畫面，按空白鍵可抽下一個動作">
+    <section class="quantity-panel"><span class="panel-label" id="quantity-label">這次做幾下？</span><div id="quantity-display"></div><div class="quantity-caption" id="quantity-caption"></div><div id="timer-controls" hidden><button id="timer-toggle" class="timer-button">▶ 開始倒數</button><button id="timer-reset" class="text-button">重設</button></div><span class="decor-circle" aria-hidden="true"></span></section>
+    <section class="action-panel"><div class="action-topline"><span id="action-category" class="pill">活力運動</span><span id="action-floor"></span></div><div class="action-art" id="action-art"></div><p id="art-error" class="error" role="alert" hidden></p><div id="motion-controls" class="motion-controls" hidden><div id="frame-controls" class="frame-controls" aria-label="切換動作示範圖片"><button data-frame="0" aria-pressed="true">1</button><span>↔</span><button data-frame="1" aria-pressed="false">2</button></div></div><h2 id="action-name"></h2><p id="action-instruction"></p></section>
+  </div>
+  <div class="game-bottom"><p id="game-hint"><span class="keycap">SPACE</span> 按空白鍵或點畫面，抽下一個動作</p><button class="primary" id="next-round">再抽一次 <span>↻</span></button></div><p class="gentle-reminder">大人陪著做，累了就休息。不必勉強做滿次數或秒數。</p>
+</section>
+</main>
+<footer><span>每一次動一動，都是一起玩的時光。</span><button class="text-button" id="guide-footer">給大人的小提醒</button><button class="text-button" id="sources-open">設計依據與參考來源 ↗</button></footer>
+<dialog id="library-dialog"><div class="dialog-header"><div><span class="eyebrow">MOVEMENT LIBRARY</span><h2>動作圖鑑</h2></div><button class="close-dialog icon-button" aria-label="關閉動作圖鑑">×</button></div><p>每組各 24 種。先看看怎麼做，也可以取消不適合今天的動作。</p><div class="library-controls"><div class="segmented" id="library-level"><button data-level="easy" class="selected" aria-pressed="true">簡單組 2～4 歲</button><button data-level="hard" aria-pressed="false">困難組 4～8 歲</button></div><button class="text-button" id="select-all">恢復這組全部動作</button></div><div id="library-grid" class="library-grid"></div></dialog>
+<dialog id="guide-dialog"><div class="dialog-header"><h2>給大人的小提醒</h2><button class="close-dialog icon-button" aria-label="關閉小提醒">×</button></div><div class="prose"><h3>先留一塊可以伸展的空間</h3><p>把地面清空，留出雙手張開不會碰到人或家具的距離。地板動作使用乾淨、防滑的軟墊；不需球、椅子或其他道具。</p><h3>年齡幫忙選組，能力決定玩法</h3><p>簡單組為 2～4 歲設計，困難組為 4～8 歲設計。4 歲可選任一組；每個孩子發展不同，大人先示範，不會的動作可在圖鑑取消或直接換一個。單腳平衡可扶大人的手。</p><h3>動作圖片怎麼看？</h3><p>計次活動會交替播放兩張姿勢圖，可以暫停或按 1、2 手動切換。這是動作示意，不是速度要求，也不會自動計算孩子完成的次數。瑜伽使用單張姿勢圖，準備好再開始倒數。切換到其他分頁或開啟說明時，倒數會暫停。</p><h3>一下怎麼算？</h3><p>每張動作卡都有計數方式。左右交替時，每換一邊算一下；需要兩個步驟才完成的動作，會另外註明。行進動作只需一小段空間，接近邊界時停下，再由大人協助轉向。</p><h3>瑜伽不用撐到最後</h3><p>瑜伽秒數是遊戲設定，並非依年齡訂定的運動處方。10～30 秒可以中途放鬆、再試一次；保持自然呼吸，不憋氣、不壓腿、不追求角度。單側姿勢每回合抽一側，不要求左右各做同樣秒數。</p><h3>依孩子的狀態調整</h3><p>數字模式可以在 1～20 下內設定範圍；骰子 1、2、3 顆分別加總為 1～6、2～12、3～18 下。可以先選一顆骰子，或把數字上限調低。疼痛、頭暈或明顯不舒服就停下休息。若有已知的活動限制，依原有專業建議選擇動作。</p><h3>手機與投影</h3><p>手機直向時上下呈現，橫向或投影時左右各半。可用右上角全螢幕按鈕；若瀏覽器不支援，仍可正常遊玩。設定和勾選的動作只儲存在目前瀏覽器，不收集孩子的個人資料。</p></div></dialog>
+<dialog id="sources-dialog"><div class="dialog-header"><h2>設計依據與參考來源</h2><button class="close-dialog icon-button" aria-label="關閉參考來源">×</button></div><div class="prose"><p>以下資料用於了解動作發展、選擇活動類型。本遊戲的兩組分法、48 種活動改編、隨機次數與 10～30 秒是遊戲設計，未經臨床驗證，不用來篩檢或診斷發展。</p><div id="source-list"></div><p class="source-note">查閱日期：2026 年 10 月 23 日。所有動作說明與示意圖皆為本遊戲自行設計；圖像為剪紙拼貼風，男孩與女孩隨機分配；動態活動以兩張圖交替呈現，細節請由成人示範。瑜伽靈感動作不代表來源對各年齡的個別建議。</p></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div><div id="round-announcement" class="sr-only" role="status" aria-live="polite"></div>
+<audio id="roll-sound" src="assets/dice-impact.mp3" preload="auto" hidden></audio>
+<script type="module" src="app.js?v=20261023-local20"></script>
+</body></html>
