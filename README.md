@@ -2,7 +2,7 @@
 
 家庭與教室用的兒童室內運動網頁遊戲，正式網站第 7 版原始碼。
 
-[開啟遊戲](https://little-move-room.exact-skink-0926.chatgpt.site/)
+[開啟遊戲](https://lightgreen93.github.io/little-move-room/)
 
 - 兩組共 48 種動作，包含活力運動與瑜伽伸展。
 - 支援 1～3 顆骰子或 1～20 下數字模式；骰子模式由玩家自行數點數。
